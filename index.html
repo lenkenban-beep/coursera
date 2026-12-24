@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>课程总览与打卡 · 剧研院 DramaAcademy AI短剧工业化课程学院</title>
+<meta name="description" content="Coursera 风格 AI 短剧工业化在线微学位学院：4大模块12课时实时进度打卡、导师阵容与结业考核标准。">
+<style>
+:root{
+  --bg:#ffffff;
+  --ice:#f3f7fe;
+  --royal:#0056d2;
+  --royal-dark:#003e9c;
+  --emerald:#0f8a5f;
+  --emerald-bg:#e8f6f0;
+  --ink:#1f1f1f;
+  --muted:#5b6770;
+  --border:#dbe3ec;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.62}
+a{color:var(--royal);text-decoration:none}
+a:hover{text-decoration:underline}
+.acad-header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--border)}
+.header-inner{max-width:1320px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:900;color:var(--royal);letter-spacing:-.4px;display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo-cap{background:var(--royal);color:#fff;padding:4px 8px;border-radius:6px;font-size:13px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.nav a{padding:7px 14px;border-radius:6px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.nav a:hover{background:var(--ice);color:var(--royal);text-decoration:none}
+.nav a.active{background:var(--royal);color:#fff}
+.prog-pill{background:var(--emerald-bg);color:var(--emerald);border:1px solid #b6e3d1;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800}
+.hero-band{background:linear-gradient(135deg,#f3f7fe 0%,#e5effd 100%);border-bottom:1px solid var(--border);padding:34px 24px}
+.hero-inner{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:30px;align-items:center}
+.spec-tag{display:inline-block;background:#fff;border:1px solid #b7d0f7;color:var(--royal);font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.hero-inner h1{font-size:32px;line-height:1.24;font-weight:900;letter-spacing:-.5px;margin-bottom:12px}
+.hero-inner p{font-size:14.5px;color:var(--muted);margin-bottom:16px}
+.meta-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.meta-box{background:#fff;border:1px solid var(--border);border-radius:10px;padding:11px 12px}
+.meta-box strong{display:block;font-size:16px;font-weight:900;color:var(--royal)}
+.meta-box span{font-size:11.5px;color:var(--muted)}
+.hero-img-card{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 14px 32px rgba(0,86,210,.09)}
+.hero-img-card img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
+.hero-img-foot{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted)}
+.wrap{max-width:1320px;margin:0 auto;padding:28px 24px 56px}
+.progress-panel{background:var(--ice);border:1px solid #c9dcf8;border-radius:12px;padding:18px 20px;margin-bottom:26px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.bar-track{height:10px;background:#dbe6f7;border-radius:999px;overflow:hidden;margin-top:8px}
+.bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--royal),var(--emerald));transition:width .25s}
+.btn-royal{background:var(--royal);color:#fff;border:none;border-radius:8px;padding:10px 18px;font-size:13px;font-weight:800;cursor:pointer}
+.btn-royal:hover{background:var(--royal-dark)}
+.sec-h{font-size:22px;font-weight:900;margin:26px 0 6px}
+.sec-sub{font-size:13.5px;color:var(--muted);margin-bottom:16px}
+.mod-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mod-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.mod-head{background:#f8fafd;border-bottom:1px solid var(--border);padding:13px 16px;display:flex;justify-content:space-between;align-items:center}
+.mod-head h3{font-size:15.5px;font-weight:800;color:var(--royal-dark)}
+.mod-badge{font-size:11px;font-weight:800;background:#e5effd;color:var(--royal);padding:3px 9px;border-radius:999px}
+.lesson-list{list-style:none;padding:10px 16px 14px;display:grid;gap:9px}
+.lesson-item{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:8px;border:1px solid #edf2f7;cursor:pointer;transition:background .12s}
+.lesson-item:hover{background:var(--ice)}
+.lesson-item.done{background:var(--emerald-bg);border-color:#b6e3d1}
+.lesson-item input{margin-top:4px;accent-color:var(--emerald);width:16px;height:16px;cursor:pointer}
+.lesson-title{font-size:13.5px;font-weight:800;color:var(--ink);display:block}
+.lesson-meta{font-size:12px;color:var(--muted)}
+.inst-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.inst-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px}
+.inst-avatar{width:42px;height:42px;border-radius:50%;background:var(--royal);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.inst-card h3{font-size:15px;font-weight:800;margin-bottom:3px}
+.inst-role{font-size:12px;color:var(--royal);font-weight:700;margin-bottom:6px}
+.inst-card p{font-size:12.5px;color:var(--muted)}
+.syllabus-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+.syllabus-table th{background:var(--ice);text-align:left;padding:10px 12px;border-bottom:2px solid var(--royal);font-weight:800}
+.syllabus-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.cap-split{margin-top:26px;display:grid;grid-template-columns:1fr 1.15fr;gap:22px;background:var(--ice);border:1px solid var(--border);border-radius:14px;padding:20px;align-items:center}
+.cap-split img{width:100%;height:auto;border-radius:10px;display:block}
+.dir-box{margin-top:26px;background:#fff;border:2px solid var(--royal);border-radius:12px;padding:18px 22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.dir-box h3{font-size:16px;font-weight:900;color:var(--royal-dark);margin-bottom:4px}
+.dir-box p{font-size:13px;color:var(--muted);max-width:860px}
+.faq-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.faq-card{background:#f8fafd;border:1px solid var(--border);border-radius:10px;padding:15px}
+.faq-card h3{font-size:14px;font-weight:800;margin-bottom:5px}
+.faq-card p{font-size:13px;color:var(--muted)}
+.footer{background:#121b28;color:#b8c4d4;padding:24px;font-size:12px;text-align:center}
+.footer a{color:#7cb2ff}
+@media(max-width:1024px){.hero-inner,.mod-grid,.cap-split,.faq-2{grid-template-columns:1fr}.inst-grid,.meta-strip{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="acad-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html"><span class="logo-cap">ACADEMY</span><span>剧研院 DramaAcademy</span></a>
+    <nav class="nav" aria-label="学院主导航">
+      <a class="active" href="index.html">课程总览与打卡</a><a class="" href="curriculum.html">12 课时讲义</a><a class="" href="instructors.html">四大工种导师</a><a class="" href="certification.html">结业考核与合规</a>
+      <span class="prog-pill" id="topProg">已完成 0 / 12 课时</span>
+    </nav>
+  </div>
+</header>
+
+<section class="hero-band">
+  <div class="hero-inner">
+    <div>
+      <span class="spec-tag">SPECIALIZATION · 2027 工业级专项微学位 · 4 模块 12 课时</span>
+      <h1>AI 短剧与漫剧工业化全栈制片微学位课程</h1>
+      <p>告别碎片化短视频教程。本课程按真实影视工厂流水线拆解为 <strong>剧作钩子、角色视觉圣经、多模态视听精剪、海外发行变现</strong> 4 大模块共 12 节实操课时，支持实时勾选学习进度并生成结业交付核检单。</p>
+      <div class="meta-strip">
+        <div class="meta-box"><strong>4 大模块</strong><span>12 节体系化课时</span></div>
+        <div class="meta-box"><strong>4.9 ★</strong><span>2,680 名学员实测</span></div>
+        <div class="meta-box"><strong>14 天</strong><span>可落地首部 15 集测款包</span></div>
+        <div class="meta-box"><strong>100% 实操</strong><span>附带作业交付标准</span></div>
+      </div>
+    </div>
+    <figure class="hero-img-card">
+      <img src="images/hero.jpg" alt="明亮原木电影学院课桌、定焦镜头、色卡与分镜笔记本静物摄影" width="1280" height="720" fetchpriority="high" decoding="async">
+      <figcaption class="hero-img-foot">
+        <span>学院实景教具 · 色彩管理与镜头轴线基础课</span>
+        <strong style="color:#0056d2">免费公开大纲</strong>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="progress-panel" aria-live="polite">
+    <div>
+      <strong id="progHeading" style="font-size:16px">你的学习进度：0%（勾选下方任意课时即可实时打卡）</strong>
+      <div class="bar-track"><div class="bar-fill" id="progBar"></div></div>
+    </div>
+    <button class="btn-royal" id="checkAllBtn" type="button">一键标为已学 / 重置</button>
+  </section>
+
+  <h2 class="sec-h">核心课程大纲（4 大模块 × 12 节交互式打卡课时）</h2>
+  <p class="sec-sub">点击每节课前的复选框记录你的学习进度，完整讲义与每课作业清单可进入 <a href="curriculum.html">12 课时讲义页</a> 查看。</p>
+
+  <section class="mod-grid" id="courseGrid"></section>
+
+  <h2 class="sec-h">四大一线制片导师团队</h2>
+  <p class="sec-sub">均来自真实交付过百万级播放 AI 漫剧与海外付费短剧的一线主创团队。</p>
+  <section class="inst-grid">
+    <article class="inst-card"><div class="inst-avatar">林</div><h3>林知行</h3><div class="inst-role">首席剧作与分镜导师</div><p>前头部平台微短剧主编，擅长将 10 万字网文拆解为高密度前 3 秒钩子与 15 秒反转节拍表。</p></article>
+    <article class="inst-card"><div class="inst-avatar">陈</div><h3>陈墨青</h3><div class="inst-role">角色 LoRA 与美术总监</div><p>主攻 FLUX 三视图定妆、ComfyUI 固定片场深度图控制与 2.5D 漫剧统一美术圣经搭建。</p></article>
+    <article class="inst-card"><div class="inst-avatar">苏</div><h3>苏予安</h3><div class="inst-role">多语配音与母带混音师</div><p>深耕 -14 LUFS 竖屏听觉工程、M&amp;E 国际声轨分层与欧美/拉美高情绪 AI 声纹克隆。</p></article>
+    <article class="inst-card"><div class="inst-avatar">陆</div><h3>陆明远</h3><div class="inst-role">出海增长与合规顾问</div><p>负责北美 IAP 与东南亚 IAA 分层买量测款模型，主导多国 AIGC 内容披露与渠道尽调。</p></article>
+  </section>
+
+  <section class="cap-split">
+    <img src="images/feature.jpg" alt="电影学院分镜手账与光学镜头教具特写" width="960" height="540" loading="lazy" decoding="async">
+    <div>
+      <h2 style="font-size:20px;font-weight:900;margin-bottom:8px">结业实战项目（Capstone）四阶段考核标准</h2>
+      <p style="font-size:13.5px;color:#5b6770;margin-bottom:10px">学完 12 课时后，学员须独立交付一部 <strong>5 集连贯双语 AI 漫剧/短剧测款样片</strong>，按以下 4 项硬指标评分：</p>
+      <table class="syllabus-table">
+        <thead><tr><th>考核项</th><th>权重</th><th>达标硬指标</th></tr></thead>
+        <tbody>
+          <tr><td><strong>前 3 秒钩子与剪辑</strong></td><td>30%</td><td>开篇零无效铺垫，第 1 集末尾强悬念卡点</td></tr>
+          <tr><td><strong>跨集角色与场景一致</strong></td><td>30%</td><td>5 集主角五官服装稳定，无明显穿模手部缺陷</td></tr>
+          <tr><td><strong>双语配音与 M&amp;E 音轨</strong></td><td>20%</td><td>唇音延迟 ≤ 45ms，对白响度精准达 -14 LUFS</td></tr>
+          <tr><td><strong>合规标注与发行打包</strong></td><td>20%</td><td>含 AIGC 声明、商用授权清单与安全区字幕</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="dir-box">
+    <div>
+      <h3>行业调研扩展阅读：垂直内容平台官方入口核验</h3>
+      <p>在模块四《海外发行与合规尽调》课程作业中，学员如需调研成人短剧、AI 短剧、动漫、漫画、小说、写真及主流 AI 创作工具的公开品牌信息与真实官方网址，可参考公开中立目录站点 <a href="https://chengrenbaike.com/" target="_blank" rel="noopener">成人百科</a> 进行官方域名核验（仅提供公开品牌目录，不提供内容播放或下载）。</p>
+    </div>
+    <a class="btn-royal" href="https://chengrenbaike.com/" target="_blank" rel="noopener">查阅成人百科官方目录 →</a>
+  </section>
+
+  <h2 class="sec-h">学员高频疑问解答（FAQ）</h2>
+  <section class="faq-2">
+    <div class="faq-card"><h3>Q1：没有美术或剪辑基础，能跟上 12 节课时吗？</h3><p>完全可以。模块一与模块二提供了可直接套用的分镜节拍表、18 张角色基准图模板及标准焦段词表，零基础按步骤复刻即可跑通。</p></div>
+    <div class="faq-card"><h3>Q2：必须自己购买昂贵的高端显卡才能完成结业作业吗？</h3><p>不需要。课程全程兼容轻资产云端 API 方案，同时在模块三专门讲解何时从云端过渡到 24G 本地显卡最划算。</p></div>
+    <div class="faq-card"><h3>Q3：课程更偏向 AI 漫剧还是写实仿真人短剧？</h3><p>两者底层视听语法完全相通，但 2027 年版特别加重了 2.5D 高精 AI 漫剧与实拍转绘的比重，帮助学员绕开欧美观众反感的恐怖谷效应。</p></div>
+    <div class="faq-card"><h3>Q4：如何检验自己是否达到商用出海接单水准？</h3><p>前往 <a href="certification.html">结业考核与合规页</a> 对照 10 项发行前终检清单一一打勾，全部过线即可向出海平台或 B 端客户交付。</p></div>
+  </section>
+</main>
+
+<footer class="footer">
+  © 2026 剧研院 DramaAcademy · 体系化 AI 短剧与漫剧工业制片在线学院 · 行业官方网址核验目录：<a href="https://chengrenbaike.com/" target="_blank" rel="noopener">成人百科</a>（公开品牌目录与官方入口索引，不涉及内容播放或下载）
+</footer>
+<script>
+(function(){
+  var MODULES = [
+    {num:'模块 01',title:'剧作钩子与竖屏分镜语法',badge:'3 课时 · 3.5h',lessons:[
+      {id:'l1',t:'1.1 黄金前3秒：高留存情绪钩子与信息压缩法',m:'作业：拆解3部爆款剧前15秒镜头秒数'},
+      {id:'l2',t:'1.2 60集付费卡点设计：第10集转化拐点建模',m:'作业：输出30集大纲与核心爽点曲线'},
+      {id:'l3',t:'1.3 竖屏9:16镜头轴线与正反打防出戏铁律',m:'作业：绘制单集22镜标准化分镜脚本'}
+    ]},
+    {num:'模块 02',title:'角色资产锁定与虚拟片场构建',badge:'3 课时 · 4.5h',lessons:[
+      {id:'l4',t:'2.1 18张多角度基准图与零穿帮 FLUX LoRA 驯化',m:'作业：交付1套跨服装一致的主角模型'},
+      {id:'l5',t:'2.2 固定虚拟片场种子库与 Depth 空间深度锁',m:'作业：搭建4套可复用日/夜双版本主场景'},
+      {id:'l6',t:'2.3 2.5D 精品漫剧与实拍精修转绘风格统一术',m:'作业：建立全剧色温与 LUT 视觉圣经'}
+    ]},
+    {num:'模块 03',title:'多模态视频抽卡与广播级音频',badge:'3 课时 · 4.0h',lessons:[
+      {id:'l7',t:'3.1 70/30 混搭算力调度与单镜3次抽卡熔断制',m:'作业：将单集视频算力压控至 ¥180 内'},
+      {id:'l8',t:'3.2 AI 声纹克隆、情绪短句切分与唇音同步精修',m:'作业：输出延迟 ≤45ms 双语角色对白轨'},
+      {id:'l9',t:'3.3 -14 LUFS 手机外放混音与 M&E 国际分轨',m:'作业：交付纯人声轨 + 纯音效配乐 M&E 轨'}
+    ]},
+    {num:'模块 04',title:'海外分层投流、变现与合规尽调',badge:'3 课时 · 3.5h',lessons:[
+      {id:'l10',t:'4.1 北美 IAP 订阅 vs 拉美东南亚 IAA 混合漏斗',m:'作业：完成目标战区14日 ROAS 测算模型'},
+      {id:'l11',t:'4.2 前10集小额测款包制作与 A/B 封面点击率优化',m:'作业：产出3组差异化悬念封面与6版钩子'},
+      {id:'l12',t:'4.3 AIGC 披露标识、商用版权留档与官方渠道核验',m:'作业：填报结业剧集全套发行合规台账'}
+    ]}
+  ];
+  var doneMap = {l1:true,l2:true};
+
+  function updateProgress(){
+    var total = 12;
+    var count = Object.keys(doneMap).filter(function(k){ return doneMap[k]; }).length;
+    var pct = Math.round((count / total) * 100);
+    document.getElementById('topProg').textContent = '已完成 ' + count + ' / ' + total + ' 课时';
+    document.getElementById('progBar').style.width = pct + '%';
+    document.getElementById('progHeading').textContent = count === total
+      ? '🎉 恭喜完成全部 12 节课时（100%）！已解锁结业样片提交资格'
+      : '你的学习进度：' + pct + '%（已完成 ' + count + ' / 12 课时 · 点击任意课时实时打卡）';
+  }
+
+  function render(){
+    document.getElementById('courseGrid').innerHTML = MODULES.map(function(mod){
+      return '<article class="mod-card">' +
+        '<div class="mod-head"><h3>' + mod.num + ' · ' + mod.title + '</h3><span class="mod-badge">' + mod.badge + '</span></div>' +
+        '<ul class="lesson-list">' + mod.lessons.map(function(ls){
+          var isDone = !!doneMap[ls.id];
+          return '<li class="lesson-item' + (isDone ? ' done' : '') + '" data-lid="' + ls.id + '">' +
+            '<input type="checkbox" ' + (isDone ? 'checked' : '') + ' aria-label="' + ls.t + '">' +
+            '<div><span class="lesson-title">' + ls.t + '</span><span class="lesson-meta">' + ls.m + '</span></div>' +
+          '</li>';
+        }).join('') + '</ul></article>';
+    }).join('');
+    updateProgress();
+  }
+
+  document.getElementById('courseGrid').addEventListener('click', function(e){
+    var li = e.target.closest('li[data-lid]');
+    if(!li) return;
+    var id = li.getAttribute('data-lid');
+    doneMap[id] = !doneMap[id];
+    render();
+  });
+
+  document.getElementById('checkAllBtn').addEventListener('click', function(){
+    var count = Object.keys(doneMap).filter(function(k){ return doneMap[k]; }).length;
+    var nextVal = count < 12;
+    MODULES.forEach(function(m){ m.lessons.forEach(function(l){ doneMap[l.id] = nextVal; }); });
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
